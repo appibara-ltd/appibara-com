@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Static routes
   const staticRoutes = [
     '',
+    '/appitool/buildtypes/android/v1',
+    '/appitool/buildtypes/ios/v1',
     '/blog',
     '/icons',
     '/case-closed',
