@@ -1,4 +1,13 @@
 import type { NextConfig } from "next";
+import { MARKDOWN_PAGES, markdownDestination } from "./lib/markdown-pages";
+
+const ACCEPTS_MARKDOWN = [
+  {
+    type: 'header' as const,
+    key: 'accept',
+    value: '.*text/markdown.*',
+  },
+];
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -57,6 +66,25 @@ const nextConfig: NextConfig = {
           source: '/blog.md',
           destination: '/api/markdown/blog',
         },
+        {
+          source: '/icons.md',
+          destination: '/api/markdown/icons',
+        },
+        {
+          source: '/icons',
+          has: ACCEPTS_MARKDOWN,
+          destination: '/api/markdown/icons',
+        },
+        // Legal/document pages: `.md` mirrors and Accept negotiation.
+        ...MARKDOWN_PAGES.filter((page) => !page.hasOwnRoute).map((page) => ({
+          source: page.mdPath,
+          destination: markdownDestination(page),
+        })),
+        ...MARKDOWN_PAGES.map((page) => ({
+          source: page.htmlPath,
+          has: ACCEPTS_MARKDOWN,
+          destination: markdownDestination(page),
+        })),
         {
           source: '/blog/:slug.md',
           destination: '/api/markdown/blog/:slug',
@@ -154,8 +182,29 @@ const nextConfig: NextConfig = {
             key: 'Vary',
             value: 'Accept',
           },
+          {
+            key: 'Link',
+            value: '</blog/:slug.md>; rel="alternate"; type="text/markdown"',
+          },
         ],
       },
+      {
+        source: '/icons',
+        headers: [
+          { key: 'Vary', value: 'Accept' },
+          { key: 'Link', value: '</icons.md>; rel="alternate"; type="text/markdown"' },
+        ],
+      },
+      ...MARKDOWN_PAGES.map((page) => ({
+        source: page.htmlPath,
+        headers: [
+          { key: 'Vary', value: 'Accept' },
+          {
+            key: 'Link',
+            value: `<${page.mdPath}>; rel="alternate"; type="text/markdown"`,
+          },
+        ],
+      })),
       {
         source: '/icons-data/:path*',
         headers: [

@@ -295,6 +295,18 @@ export async function readBlogMarkdownRaw(slug: string): Promise<string | null> 
   }
 }
 
+/** The post's FAQ as Markdown, or an empty array when it has none. */
+export function formatFaqMarkdown(post: BlogPost): string[] {
+  if (!post.faq || post.faq.length === 0) {
+    return [];
+  }
+  return [
+    "## Frequently Asked Questions",
+    "",
+    ...post.faq.flatMap((item) => [`### ${item.question}`, "", item.answer, ""]),
+  ];
+}
+
 export function formatBlogPostMarkdown(
   post: BlogPost,
   rawMarkdown: string,
@@ -313,5 +325,50 @@ export function formatBlogPostMarkdown(
     "---",
   ].join("\n");
 
-  return `${frontmatter}\n\n${rawMarkdown.trim()}\n`;
+  const faq = formatFaqMarkdown(post);
+  const body = faq.length > 0
+    ? `${rawMarkdown.trim()}\n\n${faq.join("\n").trim()}`
+    : rawMarkdown.trim();
+  return `${frontmatter}\n\n${body}\n`;
+}
+
+/** Reads a file from /markdown, normalising line endings. */
+export async function readMarkdownFile(file: string): Promise<string | null> {
+  try {
+    const content = await readFile(
+      path.join(process.cwd(), "markdown", file),
+      "utf-8",
+    );
+    return content.replace(/\r\n/g, "\n");
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Extracts the "Last updated" / "Effective Date" line that legal documents
+ * carry near the top, as an ISO date (YYYY-MM-DD), or null.
+ */
+export function parseDocumentDate(markdown: string): string | null {
+  const match =
+    /\*\*(?:Last updated|Effective Date):?\*\*:?\s*([^\n*]+)/i.exec(markdown);
+  if (!match) {
+    return null;
+  }
+  const iso = parsePostDateToIso(match[1].trim());
+  return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : null;
+}
+
+/** ISO date of the post's last update, falling back to its publish date. */
+export function getPostModifiedIso(post: BlogPost): string {
+  return parsePostDateToIso(post.updated ?? post.date);
+}
+
+/** ISO date of the most recently published or updated post. */
+export function getLatestPostIso(): string {
+  return POSTS.map(getPostModifiedIso).sort().at(-1) ?? "";
+}
+
+export function absoluteUrl(pathOrUrl: string): string {
+  return pathOrUrl.startsWith("http") ? pathOrUrl : `${SITE_INFO.url}${pathOrUrl}`;
 }
