@@ -41,7 +41,7 @@ export const MarkdownViewer = ({ content, className }: MarkdownViewerProps) => {
                         <ol className="list-decimal pl-6 mb-6 space-y-2 text-[var(--text-secondary)] text-base md:text-[17px]" {...props} />
                     ),
                     li: ({ node, ...props }) => (
-                        <li className="leading-relaxed" {...props} />
+                        <li className="leading-relaxed wrap-anywhere" {...props} />
                     ),
                     a: ({ node, ...props }) => (
                         <a className="text-[var(--accent-primary)] font-medium underline underline-offset-4 hover:text-[var(--brand-orange)] transition-colors" target="_blank" rel="noopener noreferrer" {...props} />
