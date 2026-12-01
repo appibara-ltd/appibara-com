@@ -1,0 +1,8 @@
+.button {
+    background-color: var(--surface-off-white);
+    color: var(--foreground);
+}
+
+.button:hover {
+    background-color: var(--muted);
+}
