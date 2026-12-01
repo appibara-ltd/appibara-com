@@ -1,37 +1,50 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { SITE_INFO } from "@/lib/site-data";
+
+/**
+ * Everything public is open to search engines and AI crawlers alike. The AI
+ * user agents are listed explicitly (with the same rules as "*") so the
+ * policy is unambiguous to crawlers that look for their own group.
+ *
+ * `/_next/` must stay crawlable: blocking it hides CSS/JS from renderers.
+ * `/api/` is blocked because its public content is reachable at the
+ * canonical `.md` URLs instead.
+ */
+const AI_CRAWLERS = [
+  // OpenAI
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  // Anthropic
+  "ClaudeBot",
+  "Claude-User",
+  "Claude-SearchBot",
+  // Perplexity
+  "PerplexityBot",
+  "Perplexity-User",
+  // Google
+  "Google-Extended",
+  "Google-CloudVertexBot",
+  // Apple
+  "Applebot",
+  "Applebot-Extended",
+  // Microsoft / Bing (powers Copilot and ChatGPT search)
+  "bingbot",
+  // Others
+  "DuckAssistBot",
+  "MistralAI-User",
+  "Meta-ExternalAgent",
+  "Amazonbot",
+  "CCBot",
+];
 
 export default function robots(): MetadataRoute.Robots {
-  const aiBots = [
-    'OAI-SearchBot',
-    'ChatGPT-User',
-    'GPTBot',
-    'Claude-SearchBot',
-    'Claude-Web',
-    'ClaudeBot',
-    'anthropic-ai',
-    'PerplexityBot',
-    'Perplexity-User',
-    'Google-Extended',
-    'Googlebot',
-    'Applebot',
-    'Applebot-Extended',
-    'CCBot',
-    'Meta-ExternalAgent',
-  ];
-
+  const rule = { allow: "/", disallow: "/api/" };
   return {
     rules: [
-      ...aiBots.map((userAgent) => ({
-        userAgent,
-        allow: '/',
-        disallow: '/_next/',
-      })),
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: '/_next/',
-      },
+      { userAgent: AI_CRAWLERS, ...rule },
+      { userAgent: "*", ...rule },
     ],
-    sitemap: 'https://appibara.com/sitemap.xml',
+    sitemap: `${SITE_INFO.url}/sitemap.xml`,
   };
 }

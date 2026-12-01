@@ -8,6 +8,7 @@ import {
   getSortedPosts,
   parsePostDateToIso,
 } from "@/lib/site-data";
+import { MARKDOWN_PAGES } from "@/lib/markdown-pages";
 
 export const dynamic = "force-static";
 
@@ -25,8 +26,12 @@ export function GET() {
     "",
     `- [Website](${SITE_INFO.url}): Official studio website and product showcase`,
     `- [Complete Knowledge Base (llms-full.txt)](${SITE_INFO.url}/llms-full.txt): Single-file Markdown dump containing all studio details, products, services, and full blog articles`,
+    `- [Studio, Services & Products (llms-studio.txt)](${SITE_INFO.url}/llms-studio.txt): Company, team, services and product details only (small)`,
+    `- [Blog Archive (llms-blog.txt)](${SITE_INFO.url}/llms-blog.txt): Every published article in full Markdown`,
     `- [Blog Index (Markdown)](${SITE_INFO.url}/blog.md): Machine-readable index of all published essays and engineering guides`,
     `- [XML Sitemap](${SITE_INFO.url}/sitemap.xml): Complete URL index for Appibara`,
+    `- [RSS Feed](${SITE_INFO.url}/feed.xml) and [JSON Feed](${SITE_INFO.url}/feed.json): Latest blog posts (the JSON Feed includes full Markdown bodies)`,
+    `- Markdown versions: append \`.md\` to any blog post, the blog index, the icons page or a policy page, or request any of those pages with \`Accept: text/markdown\``,
     `- Email: ${SITE_INFO.email} (typical response ${SITE_INFO.responseWindow})`,
     `- Location: ${SITE_INFO.address.streetAddress}, ${SITE_INFO.address.addressLocality}, ${SITE_INFO.address.postalCode}, ${SITE_INFO.address.addressCountry}`,
     "",
@@ -85,14 +90,13 @@ export function GET() {
     "",
     "## Optional",
     "",
-    `- [Privacy Policy](${SITE_INFO.url}/privacy-policy): Studio privacy policy`,
-    `- [Terms and Conditions](${SITE_INFO.url}/terms-and-conditions): Studio terms of service`,
-    `- [Cookie Policy](${SITE_INFO.url}/cookie-policy): Cookie usage disclosure`,
-    `- [Case Closed Privacy Policy (Markdown)](${SITE_INFO.url}/case-closed/privacy-policy.md): Privacy policy for Case Closed`,
-    `- [KokoNo Privacy Policy](${SITE_INFO.url}/projects/kokono/privacy-policy): Privacy policy for KokoNo`,
-    `- [KokoNo Terms and Conditions](${SITE_INFO.url}/projects/kokono/terms-conditions): Terms for KokoNo`,
-    `- [SelfyMon Privacy Policy](${SITE_INFO.url}/projects/selfymon/privacy-policy): Privacy policy for SelfyMon`,
-    `- [SelfyMon Terms and Conditions](${SITE_INFO.url}/projects/selfymon/terms-and-conditions): Terms for SelfyMon`,
+    `- [Appibara Icons (Markdown)](${SITE_INFO.url}/icons.md): Overview of the dual-tone SVG icon library and its JSON data files`,
+    ...MARKDOWN_PAGES.map(
+      (page) =>
+        `- [${page.title.replace(/ \| Appibara$/, "")}](${SITE_INFO.url}${page.mdPath}): ${page.description}`,
+    ),
+    `- [Case Closed Privacy Policy](${SITE_INFO.url}/case-closed/privacy-policy.md): Privacy policy for the Case Closed game`,
+    `- [Case Closed Terms and Conditions](${SITE_INFO.url}/case-closed/terms-and-conditions.md): Terms for the Case Closed game`,
     "",
   ];
 

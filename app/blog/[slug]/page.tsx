@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
@@ -8,7 +9,15 @@ import { Card } from "@/components/Card";
 import { Pill } from "@/components/Pill";
 import { MarkdownViewer } from "@/components/MarkdownViewer";
 import { getPostBySlug, POSTS } from "@/lib/blog";
-import { ORGANIZATION_ID, SITE_INFO, parsePostDateToIso } from "@/lib/site-data";
+import {
+  ORGANIZATION_ID,
+  SITE_INFO,
+  WEBSITE_ID,
+  absoluteUrl,
+  formatFaqMarkdown,
+  getPostModifiedIso,
+  parsePostDateToIso,
+} from "@/lib/site-data";
 import { DuoIcon, DUO_ICONS } from "@/components/DuoIcon";
 import { promises as fs } from "fs";
 import path from "path";
@@ -45,25 +54,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: "Post Not Found | Appibara Blog",
     };
   }
-  const isoDate = parsePostDateToIso(post.date);
-  return {
+  const base = pageMetadata({
     title: `${post.title} | Appibara Blog`,
     description: post.excerpt,
-    alternates: {
-      canonical: `/blog/${slug}`,
-      types: {
-        "text/markdown": `/blog/${slug}.md`,
-      },
-    },
+    path: `/blog/${slug}`,
+    markdownPath: `/blog/${slug}.md`,
+    type: "article",
+    images: post.imageUrl ? [{ url: post.imageUrl, alt: post.title }] : undefined,
+  });
+  return {
+    ...base,
     openGraph: {
+      ...base.openGraph,
       type: "article",
       title: post.title,
-      description: post.excerpt,
-      url: `${SITE_INFO.url}/blog/${slug}`,
-      publishedTime: isoDate,
+      publishedTime: parsePostDateToIso(post.date),
+      modifiedTime: getPostModifiedIso(post),
       authors: [post.author],
       section: post.categoryLabel,
-      ...(post.imageUrl ? { images: [{ url: post.imageUrl }] } : {}),
     },
   };
 }
@@ -76,31 +84,39 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
-  const markdownContent = await getPostMarkdownContent(slug);
+  const faqMarkdown = formatFaqMarkdown(post);
+  const articleMarkdown = await getPostMarkdownContent(slug);
+  // The FAQ is rendered as part of the article so the visible text matches
+  // the FAQPage structured data exactly.
+  const markdownContent = faqMarkdown.length > 0
+    ? `${articleMarkdown}\n\n${faqMarkdown.join("\n")}`
+    : articleMarkdown;
   const isoDate = parsePostDateToIso(post.date);
+  const modifiedIso = getPostModifiedIso(post);
+  const wordCount = articleMarkdown.split(/\s+/).filter(Boolean).length;
   const postUrl = `${SITE_INFO.url}/blog/${post.slug}`;
   const markdownUrl = `${SITE_INFO.url}/blog/${post.slug}.md`;
-  const absoluteImage = post.imageUrl
-    ? post.imageUrl.startsWith("http")
-      ? post.imageUrl
-      : `${SITE_INFO.url}${post.imageUrl}`
-    : SITE_INFO.logo;
+  const absoluteImage = post.imageUrl ? absoluteUrl(post.imageUrl) : SITE_INFO.logo;
 
   const blogPostingJsonLd = {
-    "@context": "https://schema.org",
     "@type": "BlogPosting",
     "@id": `${postUrl}#article`,
     headline: post.title,
     description: post.excerpt,
     datePublished: isoDate,
-    dateModified: isoDate,
+    dateModified: modifiedIso,
     articleSection: post.categoryLabel,
+    wordCount,
+    timeRequired: `PT${parseInt(post.readTime, 10) || 1}M`,
     inLanguage: "en",
     url: postUrl,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": postUrl,
+      isPartOf: { "@id": WEBSITE_ID },
+      breadcrumb: { "@id": `${postUrl}#breadcrumb` },
     },
+    isPartOf: { "@id": `${SITE_INFO.url}/blog#blog` },
     author: {
       "@type": "Organization",
       "@id": ORGANIZATION_ID,
@@ -117,12 +133,43 @@ export default async function BlogPostPage({ params }: PageProps) {
     },
   };
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      blogPostingJsonLd,
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${postUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_INFO.url },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_INFO.url}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+        ],
+      },
+      ...(post.faq && post.faq.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${postUrl}#faq`,
+              url: postUrl,
+              isPartOf: { "@id": `${postUrl}#article` },
+              mainEntity: post.faq.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: { "@type": "Answer", text: item.answer },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(blogPostingJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <main className="flex flex-col items-center font-audiowide pt-[120px] pb-16 min-h-[calc(100vh-105px)] w-full">

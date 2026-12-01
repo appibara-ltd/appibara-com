@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ORGANIZATION_ID, SITE_INFO, TEAM_MEMBERS, WEBSITE_ID } from "@/lib/site-data";
+import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/seo";
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -23,6 +24,17 @@ export const metadata: Metadata = {
   description: "Appibara is a design-centric software development studio specializing in Calm Technology, custom SaaS platform development, mobile apps, and no-code tools.",
   alternates: {
     canonical: "./",
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_GB",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@AppibaraLTD",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -112,6 +124,18 @@ export default function RootLayout({
           type="text/markdown"
           href="/llms-full.txt"
           title="Complete AI-readable Markdown knowledge base"
+        />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          href="/feed.xml"
+          title="Appibara Blog (RSS)"
+        />
+        <link
+          rel="alternate"
+          type="application/feed+json"
+          href="/feed.json"
+          title="Appibara Blog (JSON Feed)"
         />
       </head>
       <body

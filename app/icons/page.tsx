@@ -1,20 +1,19 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/Footer";
 import { ORGANIZATION_ID, SITE_INFO, WEBSITE_ID } from "@/lib/site-data";
 import type { IconManifest } from "@/lib/icons";
 import { IconsExplorer } from "./IconsExplorer";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Appibara Icons | Dual-Tone SVG Icon Library",
   description:
     "A calm-tech collection of dual-tone SVG vector icons across Duo and S Duo styles in Solid, Regular, Light, and Thin weights, ready for web and mobile interfaces.",
-  alternates: {
-    canonical: "/icons",
-  },
-};
+  path: "/icons",
+  markdownPath: "/icons.md",
+});
 
 const FALLBACK_MANIFEST: IconManifest = {
   size: 640,

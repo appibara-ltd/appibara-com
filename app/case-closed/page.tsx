@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/Footer";
@@ -6,14 +6,12 @@ import { Card } from "@/components/Card";
 import { MotionSection } from "@/components/MotionSection";
 import { ShieldCheck, FileText, Mail, Smartphone, Search, Award } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Case Closed | Detective Mystery Game by Appibara",
   description:
     "Case Closed is an immersive detective puzzle game developed by Appibara LTD. Solve crime mysteries, analyze evidence, and crack the case.",
-  alternates: {
-    canonical: "/case-closed",
-  },
-};
+  path: "/case-closed",
+});
 
 export default function CaseClosedPage() {
   return (

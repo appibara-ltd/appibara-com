@@ -1,14 +1,26 @@
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
   date: string;
+  /** Date of the last meaningful content update, same format as `date`. */
+  updated?: string;
   category: "trends" | "vision" | "kitchen";
   categoryLabel: string;
   author: string;
   readTime: string;
   pinned?: boolean;
   imageUrl?: string;
+  /**
+   * Question/answer pairs shown at the end of the post and published as
+   * FAQPage structured data. Answers must restate what the post itself says.
+   */
+  faq?: FaqItem[];
 }
 
 export const CATEGORIES = [
@@ -30,6 +42,28 @@ const FULL_POSTS_LIST = [
     readTime: "4 min read",
     pinned: true,
     imageUrl: "/blog/calm-tech-101/cover.png",
+    faq: [
+      {
+        question: "What is Calm Technology?",
+        answer:
+          "Calm Technology is an approach in which technology stays in the background and comes forward only when it is truly needed, and then in a calm way instead of demanding constant attention. Mark Weiser of Xerox PARC introduced the idea in the early 1990s as part of his vision for ubiquitous computing.",
+      },
+      {
+        question: "Does Calm Tech mean minimalist design?",
+        answer:
+          "No. Calm Tech is about simple interaction, not visual simplicity. It does not mean black-and-white interfaces or cutting features; it means treating people as human beings and their attention as a limited resource.",
+      },
+      {
+        question: "What are the eight principles of Calm Technology?",
+        answer:
+          "Technology should require the smallest possible amount of attention; inform and create calm; make use of the periphery; amplify the best of technology and of humanity; communicate without needing to speak; keep working when it fails; use the minimum amount of technology needed to solve the problem; and respect social norms.",
+      },
+      {
+        question: "Where do the Calm Technology principles come from?",
+        answer:
+          "They build on the work of Mark Weiser and John Seely Brown, who described calm technology in 1996. The eight principles used today, as summarised by the Calm Tech Institute, apply that work to modern products.",
+      },
+    ],
   },
   {
     slug: "why-calm-tech-will-define-the-experience-of-the-future",
@@ -74,6 +108,33 @@ const FULL_POSTS_LIST = [
     author: "Appibara Team",
     readTime: "4 min read",
     imageUrl: "/blog/what-is-an-mvp/cover.png",
+    faq: [
+      {
+        question: "What is a Minimum Viable Product (MVP)?",
+        answer:
+          "An MVP is the smallest set of features needed to solve a core problem for early users. It is built to test a key hypothesis about market need with minimal effort, so it is a learning tool rather than just a smaller version of the product.",
+      },
+      {
+        question: "What do \"minimum\" and \"viable\" mean in MVP?",
+        answer:
+          "\"Minimum\" means the smallest possible set of features that solves the core problem, with everything non-essential removed. \"Viable\" means the product works well enough to deliver that core value, attract initial users and collect their feedback.",
+      },
+      {
+        question: "What is the Build-Measure-Learn loop?",
+        answer:
+          "It is the feedback cycle at the heart of the MVP approach: build the MVP, release it and measure real user behaviour, then learn from the data to decide what to build next, whether that means improving features, adding new ones or changing direction.",
+      },
+      {
+        question: "Who popularised the MVP concept?",
+        answer:
+          "The MVP came out of the Lean Startup movement in the 2000s. It was popularised by entrepreneur and author Eric Ries, building on earlier work by Steve Blank.",
+      },
+      {
+        question: "What are some well-known MVP examples?",
+        answer:
+          "Dropbox validated demand with an explainer video before building the full product. Instagram began as Burbn, a check-in app, and focused on photo sharing after seeing it was the most used feature. Airbnb started with its founders renting out air mattresses in their San Francisco apartment during a fully booked conference.",
+      },
+    ],
   },
   {
     slug: "stop-guessing-start-measuring",

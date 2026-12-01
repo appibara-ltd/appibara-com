@@ -5,6 +5,17 @@ import { MotionSection } from "@/components/MotionSection";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/header";
 import { MarkdownViewer } from "@/components/MarkdownViewer";
+import { getMarkdownPage } from "@/lib/markdown-pages";
+import { pageMetadata } from "@/lib/seo";
+
+const PAGE = getMarkdownPage("/cookie-policy");
+
+export const metadata = pageMetadata({
+    title: PAGE.title,
+    description: PAGE.description,
+    path: PAGE.htmlPath,
+    markdownPath: PAGE.mdPath,
+});
 
 async function getMarkdownContent() {
     const filePath = path.join(process.cwd(), 'markdown', 'cookie-policy.md');

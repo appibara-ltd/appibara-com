@@ -12,6 +12,7 @@ import { ProductShowcase } from "@/components/ProductShowcase";
 import { PageNavigation } from "@/components/PageNavigation";
 import { BlogCard } from "@/components/BlogCard";
 import { AmbientGlowCanvas } from "@/components/AmbientGlowCanvas";
+import { pageMetadata } from "@/lib/seo";
 import { POSTS } from "@/lib/blog";
 import {
   ORGANIZATION_ID,
@@ -21,6 +22,13 @@ import {
   TEAM_MEMBERS,
   WEBSITE_ID,
 } from "@/lib/site-data";
+
+export const metadata = pageMetadata({
+  title: "Appibara LTD | UI/UX-Focused Software & Design Studio",
+  description: SITE_INFO.description,
+  path: "/",
+  markdownPath: "/llms.txt",
+});
 
 export default function Home() {
   const latestPostSlug = POSTS.reduce((latest, current) => {
