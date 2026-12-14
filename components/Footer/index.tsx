@@ -179,15 +179,25 @@ export const Footer = () => {
           <div className={styles.column}>
             <AudiowaveText className="text-xl">Contact</AudiowaveText>
             <a
-              href="mailto:contact@appibara.com"
+              href="https://find-and-update.company-information.service.gov.uk/company/16720945"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 font-nunito hover:text-[#e17100] transition-colors text-[0.85rem]"
+              aria-label="Appibara LTD on the Companies House register (opens in a new tab)"
             >
+              <DuoIcon
+                icon={DUO_ICONS.fileCheck}
+                className="w-4 h-4 self-start mt-1 shrink-0"
+              />
+              Registered in England and Wales, Companies House No. 16720945
+            </a>
+            <address className="flex items-center gap-2 font-nunito not-italic text-[0.85rem]">
               <DuoIcon
                 icon={DUO_ICONS.locationDot}
                 className="w-4 h-4 self-start mt-1 shrink-0"
               />
               Unit 501 Leroy House, 434-436 Essex Road, London, England, N1 3FY
-            </a>
+            </address>
             <a
               href="mailto:contact@appibara.com"
               className="flex items-center gap-2 font-nunito hover:text-[#e17100] transition-colors text-[0.85rem]"
