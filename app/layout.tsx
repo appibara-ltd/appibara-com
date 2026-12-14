@@ -45,7 +45,16 @@ const structuredDataGraph = {
       "@type": "Organization",
       "@id": ORGANIZATION_ID,
       name: SITE_INFO.name,
+      legalName: SITE_INFO.registration.legalName,
       alternateName: SITE_INFO.alternateName,
+      foundingDate: SITE_INFO.registration.incorporatedOn,
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: SITE_INFO.registration.register,
+        name: `${SITE_INFO.registration.register} company number`,
+        value: SITE_INFO.registration.companyNumber,
+        url: SITE_INFO.registration.url,
+      },
       url: SITE_INFO.url,
       logo: {
         "@type": "ImageObject",
@@ -68,7 +77,7 @@ const structuredDataGraph = {
         telephone: SITE_INFO.telephone,
         availableLanguage: ["English"],
       },
-      sameAs: [...SITE_INFO.sameAs],
+      sameAs: [...SITE_INFO.sameAs, SITE_INFO.registration.url],
       founder: TEAM_MEMBERS.map((member) => ({
         "@id": `${SITE_INFO.url}/#person-${member.id}`,
       })),
