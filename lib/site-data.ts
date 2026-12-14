@@ -19,6 +19,14 @@ export const SITE_INFO = {
     postalCode: "N1 3FY",
     addressCountry: "GB",
   },
+  registration: {
+    legalName: "Appibara LTD",
+    register: "Companies House",
+    companyNumber: "16720945",
+    jurisdiction: "England and Wales",
+    incorporatedOn: "2025-09-16",
+    url: "https://find-and-update.company-information.service.gov.uk/company/16720945",
+  },
   sameAs: [
     "https://linkedin.com/company/appibara-ltd",
     "https://instagram.com/appibara_ltd",
