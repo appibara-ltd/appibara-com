@@ -222,14 +222,15 @@ export const PRODUCTS_CATALOG: readonly ProductEntry[] = [
     category: "Open-Source Mobile Release & Store CLI",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "macOS, Linux, CLI",
-    tagline: "Unified Mobile Release & Store CLI built in Swift.",
+    tagline:
+      "Unified Mobile Release & Store CLI — one native Swift binary, zero dependencies.",
     description:
-      "An open-source Swift CLI utility and release orchestration engine for Apple App Store Connect, Google Play Console, Firebase App Distribution, and Git-backed code signing.",
+      "An open-source, zero-dependency Swift CLI and release orchestration engine for iOS and Android covering 7-stage release flows, Fastlane-compatible Match signing, App Store compliance checks, App Store Connect, Google Play, Firebase automation, and signed build provenance.",
     features: [
-      "7-Stage Flow Pipeline",
+      "7-Stage Flow Pipeline & Zero Dependencies",
+      "App Store Compliance Check & Build Provenance",
       "Fastlane-Compatible Match (V1/V2)",
-      "App Store, Google Play & Firebase Automation",
-      "Native Swift Binary & E2E Webhook Alerts",
+      "App Store Connect, Google Play, Firebase & E2E Alerts",
     ],
     url: "https://appitool.appibara.com/",
     githubUrl: "https://github.com/appibara-ltd/appitool",
