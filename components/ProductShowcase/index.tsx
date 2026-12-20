@@ -16,7 +16,7 @@ export const PRODUCTS_DATA: ShowcaseProduct[] = [
     description:
       "Design, preview, and deploy your mobile project — instantly, from your browser. All source code automatically syncs to your personal GitHub with zero vendor lock-in.",
     extendedDescription:
-      "NativeFlow bridges the gap between visual design and production-grade mobile engineering. Build cross-platform apps visually in your browser with the Meta Yoga layout engine, preview live on your physical iPhone via NativeFlow: Client App, and publish directly to the App Store & Google Play — while your entire source code automatically syncs to your personal GitHub repository.",
+      "NativeFlow bridges the gap between visual design and production-grade mobile engineering. Build cross-platform apps visually in your browser with the Meta Yoga layout engine, preview live on your iOS or Android device via NativeFlow: Client App, and publish directly to the App Store & Google Play — while your entire source code automatically syncs to your personal GitHub repository.",
     features: [
       {
         icon: DUO_ICONS.codeBranch,
@@ -45,6 +45,7 @@ export const PRODUCTS_DATA: ShowcaseProduct[] = [
     previewUrl: "https://nativeflow.app",
     websiteUrl: "https://nativeflow.app",
     appStoreUrl: "https://apps.apple.com/app/nativeflow-client/id6654910146",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=app.nativeflow.client",
     buttonText: "Try NativeFlow for Free",
   },
   {
@@ -171,38 +172,38 @@ export const PRODUCTS_DATA: ShowcaseProduct[] = [
     number: "05",
     category: "Open-Source Mobile Release & Store CLI",
     title: "appitool",
-    tagline: "Unified Mobile Release & Store CLI built in Swift.",
+    tagline: "Unified Mobile Release & Store CLI — one native Swift binary, zero dependencies.",
     description:
-      "An open-source Swift CLI utility and release orchestration engine for Apple App Store Connect, Google Play Console, Firebase App Distribution, and Git-backed code signing.",
+      "An open-source, zero-dependency Swift CLI and release orchestration engine for iOS and Android — covering 7-stage release flows, Fastlane-compatible Match signing, App Store compliance checks, store & Firebase automation, and signed build provenance.",
     extendedDescription:
-      "appitool is an open-source release orchestration CLI engineered in Swift 6.4 for iOS and Android teams. Run deterministic 7-stage release pipelines, manage Fastlane-compatible encrypted code signing via Git (Match V1/V2), automate App Store Connect, Google Play Console, and Firebase App Distribution uploads, and dispatch E2E-encrypted KokoNo or Slack release alerts — all from one fast native binary.",
+      "appitool is an open-source, zero-dependency release orchestration CLI engineered in Swift 6.4 for iOS and Android teams — no Ruby, Bundler, Node.js, or Python required. Run deterministic 7-stage release pipelines, sync Fastlane-compatible encrypted code signing via Git (Match V1/V2), run pre-submission App Store Review compliance checks, automate App Store Connect, Google Play, and Firebase workflows, sign build provenance attestations, render store marketing visuals, and dispatch E2E-encrypted KokoNo or Slack alerts — all from one native binary (appitool / aptl).",
     features: [
       {
         icon: DUO_ICONS.diagramProject,
-        title: "7-Stage Flow Pipeline",
+        title: "7-Stage Flow & Zero Dependencies",
         description:
-          "Deterministic release lifecycle (setup → prebuild → build → postbuild → prerelease → release → postrelease) with dry-run validation.",
+          "Single native macOS & Linux Swift binary (no Ruby or Node) running deterministic 7-stage release pipelines with dry-run validation.",
       },
       {
         icon: DUO_ICONS.shieldCheck,
+        title: "App Store Compliance & Provenance",
+        description:
+          "Pre-submission App Store Review Guideline checks (GREEN/YELLOW/RED verdict), font audits, and signed build provenance attestations.",
+      },
+      {
+        icon: DUO_ICONS.lock,
         title: "Fastlane-Compatible Match",
         description:
           "Git-backed AES-256-GCM (V2) & AES-256-CBC (V1) encrypted sync for Apple certificates, profiles, and Android keystores.",
       },
       {
         icon: DUO_ICONS.mobile,
-        title: "App Store, Play & Firebase",
+        title: "Stores, Firebase, Marketing & Alerts",
         description:
-          "OpenAPI-powered App Store Connect, Google Play tracks, Gradle builds, Firebase Distribution, Auth, and Firestore automation.",
-      },
-      {
-        icon: DUO_ICONS.terminal,
-        title: "Native Swift Binary & Alerts",
-        description:
-          "Single macOS & Linux CLI with SHA256 self-update verification, CI safety guards, and E2E KokoNo or Slack alerts.",
+          "App Store Connect, Google Play & Gradle, Firebase (Distribution, Auth, Firestore), store screenshot renders, AI skills, and E2E KokoNo/Slack alerts.",
       },
     ],
-    tags: ["Open Source", "MIT License", "Swift CLI", "iOS & Android CI/CD", "Fastlane Match"],
+    tags: ["Open Source", "MIT License", "Swift CLI", "App Store Compliance", "Fastlane Match", "iOS & Android CI/CD"],
     logoUrl: "/products/appitool_logo.png",
     screenshotUrl: "/products/appitool_preview.png",
     previewUrl: "https://appitool.appibara.com",

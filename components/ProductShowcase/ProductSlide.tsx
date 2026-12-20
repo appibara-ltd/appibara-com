@@ -21,17 +21,38 @@ interface ProductSlideProps {
   theme?: "light" | "dark";
 }
 
-const renderWithLinks = (text: string, linkUrl?: string) => {
-  if (!linkUrl || !text.includes("NativeFlow: Client")) {
+const renderWithLinks = (
+  text: string,
+  appStoreUrl?: string,
+  playStoreUrl?: string,
+) => {
+  if (!appStoreUrl && !playStoreUrl) {
     return text;
   }
-  const parts = text.split(/(NativeFlow:\s*Client(?:\s+App)?)/g);
+
+  const tokens: string[] = [];
+  if (appStoreUrl) tokens.push("iOS");
+  if (playStoreUrl) tokens.push("Android");
+
+  const regex = new RegExp(`\\b(${tokens.join("|")})\\b`, "g");
+  if (!regex.test(text)) {
+    return text;
+  }
+
+  const parts = text.split(regex);
   return parts.map((part, i) => {
-    if (part.startsWith("NativeFlow:") || part.startsWith("NativeFlow :")) {
+    const href =
+      part === "iOS"
+        ? appStoreUrl
+        : part === "Android"
+          ? playStoreUrl
+          : undefined;
+
+    if (href) {
       return (
         <a
           key={i}
-          href={linkUrl}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
           className="text-[var(--brand-orange)] font-semibold underline decoration-[var(--brand-orange)]/40 hover:decoration-[var(--brand-orange)] hover:text-[var(--brand-orange-dark)] transition-colors inline-flex items-center gap-1"
@@ -151,6 +172,7 @@ export const ProductSlide: React.FC<ProductSlideProps> = ({
               {renderWithLinks(
                 product.extendedDescription,
                 product.appStoreUrl,
+                product.playStoreUrl,
               )}
             </p>
 
@@ -172,6 +194,7 @@ export const ProductSlide: React.FC<ProductSlideProps> = ({
                         {renderWithLinks(
                           feature.description,
                           product.appStoreUrl,
+                          product.playStoreUrl,
                         )}
                       </span>
                     </div>
