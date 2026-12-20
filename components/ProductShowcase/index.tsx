@@ -16,7 +16,7 @@ export const PRODUCTS_DATA: ShowcaseProduct[] = [
     description:
       "Design, preview, and deploy your mobile project — instantly, from your browser. All source code automatically syncs to your personal GitHub with zero vendor lock-in.",
     extendedDescription:
-      "NativeFlow bridges the gap between visual design and production-grade mobile engineering. Build cross-platform apps visually in your browser with the Meta Yoga layout engine, preview live on your physical iPhone via NativeFlow: Client App, and publish directly to the App Store & Google Play — while your entire source code automatically syncs to your personal GitHub repository.",
+      "NativeFlow bridges the gap between visual design and production-grade mobile engineering. Build cross-platform apps visually in your browser with the Meta Yoga layout engine, preview live on your iOS or Android device via NativeFlow: Client App, and publish directly to the App Store & Google Play — while your entire source code automatically syncs to your personal GitHub repository.",
     features: [
       {
         icon: DUO_ICONS.codeBranch,
@@ -45,6 +45,7 @@ export const PRODUCTS_DATA: ShowcaseProduct[] = [
     previewUrl: "https://nativeflow.app",
     websiteUrl: "https://nativeflow.app",
     appStoreUrl: "https://apps.apple.com/app/nativeflow-client/id6654910146",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=app.nativeflow.client",
     buttonText: "Try NativeFlow for Free",
   },
   {

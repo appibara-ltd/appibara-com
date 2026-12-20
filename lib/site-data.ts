@@ -146,6 +146,8 @@ export const PRODUCTS_CATALOG: readonly ProductEntry[] = [
     ],
     url: "https://nativeflow.app",
     appStoreUrl: "https://apps.apple.com/app/nativeflow-client/id6654910146",
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=app.nativeflow.client",
     logo: `${SITE_INFO.url}/products/nativeflow_logo.png`,
     screenshot: `${SITE_INFO.url}/products/nativeflow_preview.png`,
   },
