@@ -64,21 +64,6 @@ export const MARKDOWN_PAGES: readonly MarkdownPage[] = [
       "Terms and conditions for using KokoNo, Appibara's push notification gateway.",
     hasOwnRoute: true,
   },
-  {
-    htmlPath: "/projects/selfymon/privacy-policy",
-    mdPath: "/projects/selfymon/privacy-policy.md",
-    file: "selfymon/privacy-policy.md",
-    title: "SelfyMon Privacy Policy | Appibara",
-    description: "Privacy policy for the SelfyMon mobile app by Appibara LTD.",
-  },
-  {
-    htmlPath: "/projects/selfymon/terms-and-conditions",
-    mdPath: "/projects/selfymon/terms-and-conditions.md",
-    file: "selfymon/terms-and-conditions.md",
-    title: "SelfyMon Terms and Conditions | Appibara",
-    description:
-      "Terms and conditions for using the SelfyMon mobile app by Appibara LTD.",
-  },
 ] as const;
 
 /** Internal route that serves mirrors without their own route file. */
