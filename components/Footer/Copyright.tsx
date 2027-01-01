@@ -13,7 +13,7 @@ export function Copyright() {
 
   return (
     <div className="font-nunito">
-      © 2025{year && year > 2025 ? ` - ${year}` : ""} Appibara LTD. All rights
+      © 2025{year && year > 2025 ? `–${year}` : ""} Appibara LTD. All rights
       reserved.
     </div>
   );
