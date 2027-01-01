@@ -5,6 +5,7 @@ import { DuoIcon, DUO_ICONS } from "@/components/DuoIcon";
 import styles from "./styles.module.css";
 import { AudiowaveText } from "@/components/AudiowaveText";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import { Copyright } from "./Copyright";
 
 export const Footer = () => {
   return (
@@ -209,9 +210,7 @@ export const Footer = () => {
         </div>
 
         <div className={styles.bottom}>
-          <div className="font-nunito">
-            © {new Date().getFullYear()} Appibara LTD. All rights reserved.
-          </div>
+          <Copyright />
           <div className={styles.links}>
             <Link
               href="/terms-and-conditions"
